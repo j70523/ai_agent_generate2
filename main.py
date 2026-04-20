@@ -2,6 +2,7 @@ import os
 import json
 import argparse
 import random
+import time
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
@@ -84,28 +85,38 @@ def generate_agents(num: int):
     請直接回傳純 JSON 陣列 (Array)，不能包含 markdown 的 ```json 等多餘字元。確保返回的陣列中包含剛好 {num} 個物件。
     """
     
-    try:
-        # 使用新版的 SDK 呼叫 API，並支援強制的 JSON 格式設定
-        response = client.models.generate_content(
-            model='gemini-2.5-flash',
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
+    max_retries = 3
+    for attempt in range(max_retries):
+        try:
+            # 使用新版的 SDK 呼叫 API，並支援強制的 JSON 格式設定
+            response = client.models.generate_content(
+                model='gemini-2.5-flash',
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                )
             )
-        )
-        
-        # 解析返回的 JSON 字串
-        text = response.text.strip()
-        data = json.loads(text)
-        return data
-    except Exception as e:
-        print(f"生成資料時發生錯誤: {e}")
-        return None
+            
+            # 解析返回的 JSON 字串
+            text = response.text.strip()
+            data = json.loads(text)
+            return data
+        except Exception as e:
+            err_msg = str(e).lower()
+            if "503" in err_msg or "unavailable" in err_msg or "high demand" in err_msg:
+                if attempt < max_retries - 1:
+                    wait_time = (attempt + 1) * 5
+                    print(f"[伺服器忙碌中] 遇到 503 錯誤，稍等 {wait_time} 秒後自動重試 ({attempt+1}/{max_retries-1})...")
+                    time.sleep(wait_time)
+                    continue
+            print(f"生成資料時發生錯誤: {e}")
+            return None
 
 if __name__ == "__main__":
     # 稍微預設生成數量降至 3 筆，內容多看起來版面比較清爽
     parser = argparse.ArgumentParser(description='深度擬真 Agent 資料生成器')
     parser.add_argument('--num', type=int, default=3, help='要生成的 Agent 數量 (預設為 3)')
+    parser.add_argument('--output', type=str, default='agents.json', help='產出的資料存檔檔名 (預設為 agents.json)')
     args = parser.parse_args()
     
     print(f"正在使用 Google Gemini API 生成 {args.num} 筆深度 Agent 資料...\n")
@@ -129,5 +140,11 @@ if __name__ == "__main__":
             print(f"    ├─ 經濟偏好: {chars.get('economic_preference', '未知')}")
             print(f"    └─ 權衡取捨: {chars.get('trade_offs', '未知')}")
             print("=" * 70)
+            
+        # 儲存結果為 JSON 檔案
+        with open(args.output, "w", encoding="utf-8") as f:
+            json.dump(agents, f, ensure_ascii=False, indent=4)
+        print(f"\n✅ 資料已成功儲存至 {args.output}")
     else:
         print("未能成功生成資料。")
+

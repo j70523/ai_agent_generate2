@@ -1,0 +1,56 @@
+[
+    {
+        "identity": {
+            "name": "王秀英",
+            "gender": "女",
+            "age": 83,
+            "occupation": "已退休",
+            "salary": 0,
+            "household_income": 45000,
+            "vehicle_ownership": "無 (依賴大眾運輸或家人接送)"
+        },
+        "characteristics": {
+            "attitude": "傳統、節儉、樂於助人，對生活保持感恩之心",
+            "habit": "每天早上到住家附近公園散步，與老鄰居們話家常",
+            "decision_making": "傾向保守，會仔細考慮，並徵詢子女意見，尤其在醫療或重大花費上",
+            "economic_preference": "非常保守，僅花費於生活必需品和醫療開銷，剩餘多數儲蓄或用於孫輩",
+            "trade_offs": "健康與舒適為優先，必要時不惜花費；娛樂或非必需品則盡量省錢或不考慮"
+        }
+    },
+    {
+        "identity": {
+            "name": "陳志明",
+            "gender": "男",
+            "age": 60,
+            "occupation": "小型加工廠老闆",
+            "salary": 75000,
+            "household_income": 130000,
+            "vehicle_ownership": "擁有一輛Toyota Camry (2015年)"
+        },
+        "characteristics": {
+            "attitude": "務實、責任感強、經驗豐富，對工作與家庭都盡心盡力",
+            "habit": "每天早上閱讀報紙和財經資訊，關注產業動態",
+            "decision_making": "傾向根據過往經驗和數據分析做決策，對新事物持審慎態度，重視風險評估",
+            "economic_preference": "務實投資，會規劃退休金與家庭儲蓄，但也樂於享受有品質的生活體驗",
+            "trade_offs": "品質與耐用性優先於價格，會為了家庭未來與個人健康投資，減少非必要消費"
+        }
+    },
+    {
+        "identity": {
+            "name": "林語菲",
+            "gender": "女",
+            "age": 9,
+            "occupation": "國小學生",
+            "salary": 0,
+            "household_income": 95000,
+            "vehicle_ownership": "無 (由父母接送或搭校車)"
+        },
+        "characteristics": {
+            "attitude": "活潑開朗、好奇心強、喜歡學習新事物，對周遭充滿探索慾",
+            "habit": "放學後會花時間閱讀故事書或玩益智遊戲，假日喜歡戶外活動",
+            "decision_making": "依賴父母和老師的引導，容易受同儕和卡通節目影響，特別是流行商品",
+            "economic_preference": "無經濟能力，偶爾會要求父母購買玩具或零食，對金錢的概念仍在建立中",
+            "trade_offs": "選擇喜歡的玩具與點心，在完成作業後會選擇玩樂，對於長期目標的權衡能力較弱"
+        }
+    }
+]
